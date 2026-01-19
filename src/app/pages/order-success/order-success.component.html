@@ -1,0 +1,31 @@
+<div class="order-success-page">
+  <div class="container">
+    <div class="success-card">
+      <div class="success-icon">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="38" stroke="#4CAF50" stroke-width="4"/>
+          <path d="M25 40L35 50L55 30" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h1>Order Placed Successfully!</h1>
+      
+      <p class="order-message">
+        Thank you for your order. Your order has been received and is being processed.
+      </p>
+
+      <div class="order-details">
+        <p class="order-number">
+          <strong>Order Number:</strong> #{{ orderId }}
+        </p>
+        <p class="order-info">
+          You will receive a confirmation email shortly with your order details.
+        </p>
+      </div>
+
+      <button class="btn btn-primary" (click)="continueShopping()">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,124 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Camera</h3>
+        <ul>
+          <li>
+            <a
+              routerLink="/cameras"
+              [queryParams]="{ category: 'Mirrorless Camera' }"
+              >Mirrorless Camera</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/cameras"
+              [queryParams]="{ category: 'Compact Camera' }"
+              >Compact Camera</a
+            >
+          </li>
+          <li>
+            <a routerLink="/cameras" [queryParams]="{ category: 'DSLR' }"
+              >DSLR</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/cameras"
+              [queryParams]="{ category: 'Batteries, Chargers and Grips' }"
+              >Batteries, Chargers and Grips</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/cameras"
+              [queryParams]="{ category: 'Camera Accessories' }"
+              >Camera Accessories</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/cameras"
+              [queryParams]="{ category: 'Flashes & Accessories' }"
+              >Flashes & Accessories</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Lenses</h3>
+        <ul>
+          <li>
+            <a routerLink="/lenses" [queryParams]="{ category: 'Zoom Lenses' }"
+              >Zoom Lenses</a
+            >
+          </li>
+          <li>
+            <a routerLink="/lenses" [queryParams]="{ category: 'Prime Lenses' }"
+              >Prime Lenses</a
+            >
+          </li>
+          <li>
+            <a
+              routerLink="/lenses"
+              [queryParams]="{ category: 'Teleconverter' }"
+              >Teleconverter</a
+            >
+          </li>
+          <li>
+            <a routerLink="/lenses" [queryParams]="{ category: 'Lens Filter' }"
+              >Lens Filter</a
+            >
+          </li>
+          <li>
+            <a routerLink="/lenses" [queryParams]="{ category: 'Lens Hood' }"
+              >Lens Hood</a
+            >
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>More</h3>
+        <ul>
+          <li><a routerLink="/">Memory Card</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>Support</h3>
+        <ul>
+          <li><a routerLink="/">Order Status</a></li>
+          <li><a routerLink="/">Contact Us</a></li>
+          <li><a routerLink="/">Brand List</a></li>
+          <li><a routerLink="/">About Us</a></li>
+          <li><a routerLink="/">Delivery</a></li>
+          <li><a routerLink="/">Privacy Policy</a></li>
+          <li><a routerLink="/">Return Policy</a></li>
+          <li><a routerLink="/">Terms of Use</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h3>We Accept</h3>
+        <div class="payment-methods">
+          <div class="payment-badge">VISA</div>
+          <div class="payment-badge">Mastercard</div>
+          <div class="payment-badge">Maestro</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-logo">
+        <div class="logo-circle">E∞</div>
+        <span>E-infinity Online Camera Store</span>
+      </div>
+      <p class="copyright">
+        Copyright © {{ currentYear }} E-Infinity All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>

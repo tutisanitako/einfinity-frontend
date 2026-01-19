@@ -1,0 +1,130 @@
+<div class="admin-dashboard">
+  <div class="admin-header">
+    <h1>Orders Management</h1>
+    <nav class="admin-nav">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+      <a routerLink="/admin/users" routerLinkActive="active">Users</a>
+      <a routerLink="/" class="back-to-site">← Back to Site</a>
+    </nav>
+  </div>
+
+  <div class="content-section">
+    <div class="section-header">
+      <h2>All Orders ({{ orders.length }})</h2>
+    </div>
+
+    <div class="table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Email</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of orders">
+            <td>#{{ order.id }}</td>
+            <td>{{ order.recipient_name }}</td>
+            <td>{{ order.email }}</td>
+            <td>€{{ order.total.toFixed(2) }}</td>
+            <td>
+              <select [(ngModel)]="order.status" 
+                      (change)="updateStatus(order.id, order.status)"
+                      [class]="'status-select ' + getStatusClass(order.status)">
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </td>
+            <td>{{ formatDate(order.created_at) }}</td>
+            <td>
+              <button class="btn-icon view" (click)="viewOrderDetails(order)" title="View Details">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                  <path d="M8 4.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z"/>
+                  <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal-overlay" *ngIf="showDetailsModal && selectedOrder" (click)="closeDetailsModal()">
+    <div class="modal-content large-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Order Details - #{{ selectedOrder.id }}</h2>
+        <button class="close-btn" (click)="closeDetailsModal()">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="order-info-grid">
+          <div class="info-section">
+            <h3>Customer Information</h3>
+            <p><strong>Name:</strong> {{ selectedOrder.recipient_name }}</p>
+            <p><strong>Email:</strong> {{ selectedOrder.email }}</p>
+            <p><strong>Phone:</strong> {{ selectedOrder.phone }}</p>
+          </div>
+
+          <div class="info-section">
+            <h3>Shipping Address</h3>
+            <p>{{ selectedOrder.address_line1 }}</p>
+            <p *ngIf="selectedOrder.address_line2">{{ selectedOrder.address_line2 }}</p>
+            <p>{{ selectedOrder.city }}, {{ selectedOrder.postal_code }}</p>
+            <p>{{ selectedOrder.country }}</p>
+          </div>
+
+          <div class="info-section">
+            <h3>Order Summary</h3>
+            <p><strong>Date:</strong> {{ formatDate(selectedOrder.created_at) }}</p>
+            <p><strong>Status:</strong> 
+              <span [class]="'badge ' + getStatusClass(selectedOrder.status)">
+                {{ selectedOrder.status }}
+              </span>
+            </p>
+            <p><strong>Subtotal:</strong> €{{ selectedOrder.subtotal.toFixed(2) }}</p>
+            <p><strong>Shipping:</strong> €{{ selectedOrder.shipping.toFixed(2) }}</p>
+            <p><strong>Total:</strong> €{{ selectedOrder.total.toFixed(2) }}</p>
+          </div>
+        </div>
+
+        <div class="order-items-section">
+          <h3>Order Items</h3>
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of selectedOrder.items">
+                <td>{{ item.product?.name || 'Product ID: ' + item.product_id }}</td>
+                <td>€{{ item.price.toFixed(2) }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>€{{ (item.price * item.quantity).toFixed(2) }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

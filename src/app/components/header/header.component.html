@@ -1,0 +1,155 @@
+<header class="header">
+  <div class="header-top">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <a routerLink="/">
+            <div class="logo-circle">E∞</div>
+          </a>
+        </div>
+
+        <nav class="main-nav">
+          <div
+            class="nav-item"
+            (mouseenter)="showCameraMenu = true"
+            (mouseleave)="showCameraMenu = false"
+          >
+            <a [routerLink]="['/cameras']" class="nav-link">Camera</a>
+            <div class="dropdown-menu" *ngIf="showCameraMenu">
+              <a
+                *ngFor="let type of cameraTypes"
+                (click)="navigateToCategory('camera', type.value)"
+                class="dropdown-item"
+              >
+                {{ type.name }}
+              </a>
+            </div>
+          </div>
+
+          <div
+            class="nav-item"
+            (mouseenter)="showLensMenu = true"
+            (mouseleave)="showLensMenu = false"
+          >
+            <a [routerLink]="['/lenses']" class="nav-link">Lenses</a>
+            <div class="dropdown-menu" *ngIf="showLensMenu">
+              <a
+                *ngFor="let type of lensTypes"
+                (click)="navigateToCategory('lens', type.value)"
+                class="dropdown-item"
+              >
+                {{ type.name }}
+              </a>
+            </div>
+          </div>
+
+          <a routerLink="/" class="nav-link">More</a>
+          <a routerLink="/" class="nav-link">Support</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="icon-button search-btn">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path
+                d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+
+          <div class="cart-container">
+            <button class="icon-button cart-btn" (click)="toggleCartDropdown()">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M1 1h3l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L22 6H6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span class="cart-badge" *ngIf="cartItemCount > 0">{{
+                cartItemCount
+              }}</span>
+            </button>
+
+            <div
+              class="cart-dropdown"
+              *ngIf="showCartDropdown"
+              (mouseenter)="showCartDropdown = true"
+              (mouseleave)="showCartDropdown = false"
+            >
+              <div class="cart-dropdown-header">
+                <h3>Shopping Cart</h3>
+              </div>
+              <div class="cart-dropdown-items" *ngIf="cart$ | async as cart">
+                <div *ngIf="cart.items.length === 0" class="empty-cart">
+                  Your cart is empty
+                </div>
+                <div *ngFor="let item of cart.items" class="cart-dropdown-item">
+                  <img
+                    [src]="item.product.image_url"
+                    [alt]="item.product.name"
+                  />
+                  <div class="item-details">
+                    <h4>{{ item.product.name }}</h4>
+                    <p>{{ item.quantity }} x €{{ item.product.price }}</p>
+                  </div>
+                  <button
+                    class="remove-btn"
+                    (click)="removeFromCart(item.product.id)"
+                  >
+                    ×
+                  </button>
+                </div>
+                <div class="cart-dropdown-footer" *ngIf="cart.items.length > 0">
+                  <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-price"
+                      >€{{ cart.total.toFixed(2) }}</span
+                    >
+                  </div>
+                  <button class="btn btn-primary" (click)="goToCheckout()">
+                    CHECKOUT
+                  </button>
+                  <button class="btn btn-secondary" (click)="goToCart()">
+                    View Cart
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="auth-buttons" *ngIf="!currentUser">
+            <a routerLink="/login" class="btn btn-outline">Log In</a>
+            <a routerLink="/register" class="btn btn-primary auth-btn"
+              >Sign Up</a
+            >
+          </div>
+
+          <div class="user-menu" *ngIf="currentUser">
+            <span class="user-name">{{ currentUser.name }}</span>
+            <a
+              routerLink="/admin"
+              class="btn btn-outline"
+              *ngIf="currentUser.role === 'admin'"
+              >Admin Panel</a
+            >
+            <button class="btn btn-outline" (click)="confirmLogout()">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-confirm-dialog
+    *ngIf="showLogoutConfirm"
+    title="Confirm Logout"
+    message="Are you sure you want to log out?"
+    (confirmed)="logout()"
+    (cancelled)="cancelLogout()"
+  >
+  </app-confirm-dialog>
+</header>

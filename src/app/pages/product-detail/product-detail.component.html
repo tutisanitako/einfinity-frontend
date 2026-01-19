@@ -1,0 +1,182 @@
+<div class="product-detail-page">
+  <div class="container">
+    <div class="loading" *ngIf="loading">
+      <p>Loading product...</p>
+    </div>
+
+    <div class="product-detail" *ngIf="!loading && product">
+      <div class="product-gallery">
+        <div class="main-image">
+          <img [src]="product.image_url" 
+               [alt]="product.name"
+               (error)="onImageError($event)">
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="brand-logo">
+          <span class="brand-name">{{ product.brand }}</span>
+        </div>
+
+        <h1 class="product-title">{{ product.name }}</h1>
+
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+        </div>
+
+        <div class="product-price-section">
+          <div class="price-row" *ngIf="product.original_price">
+            <span class="label">EUR</span>
+            <span class="original-price">€{{ product.original_price.toFixed(2) }}</span>
+          </div>
+          <div class="current-price-row">
+            <span class="label">EUR</span>
+            <span class="current-price">€{{ product.price.toFixed(2) }}</span>
+          </div>
+        </div>
+
+        <div class="product-actions">
+          <div class="quantity-selector">
+            <button (click)="decrementQuantity()" class="qty-btn">−</button>
+            <input type="number" [(ngModel)]="quantity" min="1" class="qty-input">
+            <button (click)="incrementQuantity()" class="qty-btn">+</button>
+          </div>
+
+          <button class="add-to-cart-btn" (click)="addToCart()">
+            <span *ngIf="!addedToCart">Add to cart</span>
+            <span *ngIf="addedToCart">✓ Added to cart!</span>
+          </button>
+
+          <button class="delete-btn" (click)="deleteFromCart()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M3 6h14M8 6V4a2 2 0 012-2h0a2 2 0 012 2v2m3 0v10a2 2 0 01-2 2H7a2 2 0 01-2-2V6h10z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="product-features">
+          <div class="feature">
+            <svg width="30" height="30" viewBox="0 0 30 30">
+              <rect x="5" y="5" width="20" height="20" rx="2" stroke="currentColor" fill="none"/>
+              <text x="15" y="18" text-anchor="middle" font-size="10" fill="currentColor">12</text>
+            </svg>
+            <span>12 Months<br>Warranty</span>
+          </div>
+          <div class="feature">
+            <svg width="30" height="30" viewBox="0 0 30 30">
+              <rect x="5" y="5" width="20" height="20" rx="2" stroke="currentColor" fill="none"/>
+              <text x="15" y="18" text-anchor="middle" font-size="10" fill="currentColor">14</text>
+            </svg>
+            <span>14 Days<br>Money Back</span>
+          </div>
+          <div class="feature">
+            <svg width="30" height="30" viewBox="0 0 30 30">
+              <rect x="5" y="5" width="20" height="20" rx="2" stroke="currentColor" fill="none"/>
+              <text x="15" y="18" text-anchor="middle" font-size="8" fill="currentColor">NEW</text>
+            </svg>
+            <span>100%<br>Brand New</span>
+          </div>
+        </div>
+
+        <div class="product-meta">
+          <div class="meta-item">
+            <svg width="20" height="20" viewBox="0 0 20 20">
+              <path d="M3 6h14M8 6V4a2 2 0 012-2h0a2 2 0 012 2v2" stroke="currentColor" fill="none"/>
+            </svg>
+            <span>Import Tax<br>Included</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overview Section -->
+    <div class="product-description" *ngIf="!loading && product">
+      <h2>Overview</h2>
+      <p>{{ product.description }}</p>
+      
+      <p class="detailed-overview">
+        Sporting a new and inspired design, this {{ product.brand }} {{ product.name }} unlocks 
+        a number of flagship-level upgrades for this {{ product.product_type }}, including faster 
+        and more precise autofocus, professional-level capabilities, and exceptional image quality. 
+        Taken together, these upgrades make this an ideal choice for aspiring professionals in search 
+        of an all-around, affordable {{ product.product_type }}. It elevates the photography experience 
+        with significant upgrades featuring enhanced performance, advanced features, and professional 
+        build quality that make it a formidable tool for both photographers and filmmakers.
+      </p>
+
+      <h2>Highlights</h2>
+      <ul class="highlights-list">
+        <li>{{ product.brand }} {{ product.category }}</li>
+        <li>Professional Image Quality</li>
+        <li>Advanced Autofocus System</li>
+        <li>4K Video Recording Capability</li>
+        <li>Fast Continuous Shooting</li>
+        <li>High-Resolution Electronic Viewfinder</li>
+        <li>Tilting Touchscreen LCD</li>
+        <li>Dual Memory Card Slots</li>
+        <li>In-Body Image Stabilization</li>
+        <li>Weather-Sealed Construction</li>
+      </ul>
+
+      <h2>In The Box</h2>
+      <ul class="in-box-list">
+        <li>{{ product.name }}</li>
+        <li>Rechargeable Li-ion Battery</li>
+        <li>USB Cable</li>
+        <li>Cable Clip</li>
+        <li>Camera Strap</li>
+        <li>Body Cap</li>
+        <li>Limited 1-Year Warranty</li>
+      </ul>
+
+      <h2>Specifications</h2>
+      <div class="specs-table">
+        <div class="spec-row">
+          <span class="spec-label">Brand</span>
+          <span class="spec-value">{{ product.brand }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Model</span>
+          <span class="spec-value">{{ product.name }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Product Type</span>
+          <span class="spec-value">{{ product.product_type | titlecase }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Category</span>
+          <span class="spec-value">{{ product.category }}</span>
+        </div>
+        <div class="spec-row" *ngIf="product.mount">
+          <span class="spec-label">Mount</span>
+          <span class="spec-value">{{ product.mount }}</span>
+        </div>
+        <div class="spec-row" *ngIf="product.filter_size">
+          <span class="spec-label">Filter Size</span>
+          <span class="spec-value">{{ product.filter_size }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Stock Status</span>
+          <span class="spec-value">{{ product.stock > 0 ? 'In Stock (' + product.stock + ' units)' : 'Out of Stock' }}</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">Price</span>
+          <span class="spec-value">EUR €{{ product.price.toFixed(2) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related/Hot Items Section -->
+    <div class="related-products" *ngIf="!loading">
+      <h2 class="section-title">Hot Items</h2>
+      <div class="products-carousel">
+        <button class="carousel-btn prev" (click)="scrollLeft()">‹</button>
+        <div class="products-scroll" #productsScroll>
+          <app-product-card *ngFor="let product of relatedProducts" 
+                           [product]="product"></app-product-card>
+        </div>
+        <button class="carousel-btn next" (click)="scrollRight()">›</button>
+      </div>
+    </div>
+  </div>
+</div>

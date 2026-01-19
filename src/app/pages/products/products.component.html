@@ -1,0 +1,123 @@
+<div class="products-page">
+  <div class="container">
+    <h1 class="page-title">{{ pageTitle }}</h1>
+
+    <div class="products-layout">
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filter-header">
+          <h2>FILTER</h2>
+          <button class="clear-btn" (click)="clearFilters()">Clear All</button>
+        </div>
+
+        <!-- Brand Filter -->
+        <div class="filter-section">
+          <h3>BRAND</h3>
+          <div class="filter-options">
+            <label *ngFor="let brand of brands" class="filter-option">
+              <input type="radio" 
+                     name="brand" 
+                     [value]="brand"
+                     [(ngModel)]="selectedBrand"
+                     (change)="applyFilters()">
+              <span>{{ brand }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="filter-section" *ngIf="productType === 'camera'">
+          <h3>LENSES TYPE / CAMERA TYPE</h3>
+          <div class="filter-options">
+            <label *ngFor="let category of cameraCategories" class="filter-option">
+              <input type="radio" 
+                     name="category" 
+                     [value]="category"
+                     [(ngModel)]="selectedCategory"
+                     (change)="applyFilters()">
+              <span>{{ category }}</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section" *ngIf="productType === 'lens'">
+          <h3>LENSES TYPE / CAMERA TYPE</h3>
+          <div class="filter-options">
+            <label *ngFor="let category of lensCategories" class="filter-option">
+              <input type="radio" 
+                     name="category" 
+                     [value]="category"
+                     [(ngModel)]="selectedCategory"
+                     (change)="applyFilters()">
+              <span>{{ category }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mount Filter (Lenses only) -->
+        <div class="filter-section" *ngIf="productType === 'lens'">
+          <h3>LENSES MOUNT</h3>
+          <div class="filter-options">
+            <label *ngFor="let mount of mounts" class="filter-option">
+              <input type="radio" 
+                     name="mount" 
+                     [value]="mount"
+                     [(ngModel)]="selectedMount"
+                     (change)="applyFilters()">
+              <span>{{ mount }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Misc Features -->
+        <div class="filter-section">
+          <h3>MISC.</h3>
+          <div class="filter-options">
+            <label *ngFor="let feature of miscFeatures" class="filter-option">
+              <input type="checkbox">
+              <span>{{ feature }}</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Price Filter -->
+        <div class="filter-section">
+          <h3>PRICE</h3>
+          <div class="price-inputs">
+            <input type="number" 
+                   placeholder="min" 
+                   [(ngModel)]="minPrice"
+                   (change)="applyFilters()"
+                   class="price-input">
+            <span>-</span>
+            <input type="number" 
+                   placeholder="max" 
+                   [(ngModel)]="maxPrice"
+                   (change)="applyFilters()"
+                   class="price-input">
+          </div>
+        </div>
+      </aside>
+
+      <!-- Products Grid -->
+      <main class="products-main">
+        <div class="products-header">
+          <p class="results-count">{{ products.length }} products found</p>
+        </div>
+
+        <div class="loading" *ngIf="loading">
+          <p>Loading products...</p>
+        </div>
+
+        <div class="products-grid" *ngIf="!loading">
+          <app-product-card *ngFor="let product of products" 
+                           [product]="product"></app-product-card>
+        </div>
+
+        <div class="no-products" *ngIf="!loading && products.length === 0">
+          <p>No products found matching your criteria.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
